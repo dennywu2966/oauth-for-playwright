@@ -1,0 +1,24 @@
+{
+  "name": "oauth-validation-playwright",
+  "version": "1.0.0",
+  "description": "OAuth 半自动验证 - 使用 Playwright MCP 和 Claude Code",
+  "main": "oauth_validation_playwright.js",
+  "scripts": {
+    "validate": "node oauth_validation_playwright.js",
+    "validate:visible": "HEADLESS=false node oauth_validation_playwright.js",
+    "test": "node --check oauth_validation_playwright.js",
+    "setup": "echo '请编辑 .env 文件配置您的环境变量'"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "keywords": [
+    "oauth",
+    "playwright",
+    "aliyun",
+    "automation",
+    "claude-code"
+  ],
+  "author": "",
+  "license": "MIT"
+}

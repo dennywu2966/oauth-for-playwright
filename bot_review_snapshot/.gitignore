@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables (contains secrets)
+.env
+
+# Debug screenshots
+/tmp/oauth-*.png
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Old files (no longer used)
+validate_oauth_full_auto.js
+validate_oauth_direct.js
+validate_oauth_sms.js
+test_setup.js
+setup.js
+run.sh
