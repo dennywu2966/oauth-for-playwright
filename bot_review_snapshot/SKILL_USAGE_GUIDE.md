@@ -43,7 +43,7 @@ Claude 会自动:
 
 #### 步骤 1: 获取 OAuth URL
 ```bash
-playwright_browser_navigate {"url": "http://47.236.247.55:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
+playwright_browser_navigate {"url": "http://your-kibana-url:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
 ```
 
 #### 步骤 2: 导航到阿里云登录页
@@ -54,13 +54,13 @@ playwright_browser_wait_for {"time": 3}
 
 #### 步骤 3: 填写用户名
 ```bash
-playwright_browser_fill_form {"fields": [{"name": "username", "type": "textbox", "ref": "input[name='username']", "value": "dongdongplanet@1437310945246567.onaliyun.com"}]}
+playwright_browser_fill_form {"fields": [{"name": "username", "type": "textbox", "ref": "input[name='username']", "value": "your-aliyun-username"}]}
 playwright_browser_press_key {"key": "Enter"}
 ```
 
 #### 步骤 4: 填写密码
 ```bash
-playwright_browser_type {"element": "password input", "ref": "input[type='password']", "text": "Summer11"}
+playwright_browser_type {"element": "password input", "ref": "input[type='password']", "text": "your-password"}
 playwright_browser_press_key {"key": "Enter"}
 ```
 
@@ -76,7 +76,7 @@ playwright_browser_click {"element": "Get code button", "ref": "button:has-text(
 ═══════════════════════════════════════════════════════════════
 📱 SMS 验证码验证
 ═══════════════════════════════════════════════════════════════
-验证码已发送到: 18972952966
+验证码已发送到: your-mobile-number
 
 请查看您的手机短信，然后输入 6 位验证码：
 ```
@@ -112,9 +112,9 @@ playwright_browser_close
 ═══════════════════════════════════════════════════════════════
 开始 OAuth 验证
 ═══════════════════════════════════════════════════════════════
-目标: http://47.236.247.55:5601
-用户名: dongdongplanet@1437310945246567.onaliyun.com
-手机号: 18972952966
+目标: http://your-kibana-url:5601
+用户名: your-aliyun-username
+手机号: your-mobile-number
 
 [步骤 1/14] 正在获取 OAuth 授权 URL...
 ✓ 已获取授权 URL
@@ -137,7 +137,7 @@ playwright_browser_close
 ═══════════════════════════════════════════════════════════════
 📱 SMS 验证码验证
 ═══════════════════════════════════════════════════════════════
-验证码已发送到: 18972952966
+验证码已发送到: your-mobile-number
 
 请查看您的手机短信，然后输入 6 位验证码：
 ```
@@ -177,10 +177,10 @@ playwright_browser_close
 ### 必需的环境变量
 
 ```bash
-export KIBANA_URL=http://47.236.247.55:5601
-export USERNAME=dongdongplanet@1437310945246567.onaliyun.com
-export PASSWORD=Summer11
-export MOBILE=18972952966
+export KIBANA_URL=http://your-kibana-url:5601
+export USERNAME=your-aliyun-username
+export PASSWORD=your-password
+export MOBILE=your-mobile-number
 ```
 
 或使用 `.env` 文件:
@@ -279,10 +279,10 @@ playwright_browser_type {"element": "<描述>", "ref": "<选择器>", "text": "<
 **A:**
 ```bash
 # 检查 Kibana 状态
-curl http://47.236.247.55:5601/api/status
+curl http://your-kibana-url:5601/api/status
 
 # 检查网络连接
-ping 47.236.247.55
+ping your-kibana-url
 ```
 
 ## 📚 相关文档
@@ -314,7 +314,7 @@ ping 47.236.247.55
 开始之前，请确认:
 
 - [ ] Kibana 服务正在运行
-- [ ] 手机信号良好（18972952966）
+- [ ] 手机信号良好（your-mobile-number）
 - [ ] 已安装 Playwright 和 Chromium
 - [ ] 环境变量已配置
 - [ ] 已准备好接收 SMS 验证码

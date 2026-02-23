@@ -287,7 +287,7 @@ export OAUTH_ENDPOINT="/api/oauth/authorize"
 export USERNAME="your-user"
 export PASSWORD="your-pass"
 export MFA_TYPE="sms"
-export OAUTH_PHONE="18972952966"
+export OAUTH_PHONE="your-mobile-number"
 ```
 
 ### 4.2 扩展新提供商

@@ -6,7 +6,7 @@
   "scripts": {
     "validate": "node oauth_validation_playwright.js",
     "validate:visible": "HEADLESS=false node oauth_validation_playwright.js",
-    "test": "echo '请运行: node oauth_validation_playwright.js'",
+    "test": "node --check oauth_validation_playwright.js",
     "setup": "echo '请编辑 .env 文件配置您的环境变量'"
   },
   "dependencies": {

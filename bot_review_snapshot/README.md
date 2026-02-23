@@ -39,12 +39,12 @@ cp .env.example .env
 
 ```bash
 # Kibana 配置
-KIBANA_URL=http://47.236.247.55:5601
-USERNAME=dongdongplanet@1437310945246567.onaliyun.com
-PASSWORD=Summer11
+KIBANA_URL=http://your-kibana-url:5601
+USERNAME=your-aliyun-username
+PASSWORD=your-password
 
 # 手机号（用于 SMS 验证）
-MOBILE=18972952966
+MOBILE=your-mobile-number
 
 # 浏览器配置
 HEADLESS=true  # true=无头模式, false=可见窗口（调试用）
@@ -74,7 +74,7 @@ Claude 会自动检测到需要输入验证码，并询问您：
 ═══════════════════════════════════════════════════════════════
 📱 SMS 验证码验证
 ═══════════════════════════════════════════════════════════════
-验证码已发送到: 18972952966
+验证码已发送到: your-mobile-number
 请查看您的手机短信...
 
 请输入 6 位验证码: 
@@ -88,7 +88,7 @@ Claude Code 内置了 Playwright MCP 工具，可以逐步控制浏览器：
 
 ```bash
 # 导航到 OAuth 授权页面
-playwright_browser_navigate {"url": "http://47.236.247.55:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
+playwright_browser_navigate {"url": "http://your-kibana-url:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
 
 # 获取页面结构
 playwright_browser_snapshot
@@ -113,9 +113,9 @@ playwright_browser_snapshot
 ═══════════════════════════════════════════════════════════════
 OAuth 半自动验证
 ═══════════════════════════════════════════════════════════════
-目标: http://47.236.247.55:5601
-用户名: dongdongplanet@1437310945246567.onaliyun.com
-手机号: 18972952966
+目标: http://your-kibana-url:5601
+用户名: your-aliyun-username
+手机号: your-mobile-number
 
 [步骤 1] 正在获取 OAuth 授权 URL...
 ✓ 已获取授权 URL
@@ -138,7 +138,7 @@ OAuth 半自动验证
 ═══════════════════════════════════════════════════════════════
 📱 SMS 验证码验证
 ═══════════════════════════════════════════════════════════════
-验证码已发送到: 18972952966
+验证码已发送到: your-mobile-number
 请查看您的手机短信...
 
 请输入 6 位验证码: 
@@ -208,7 +208,7 @@ ls -la /tmp/oauth-*.png
 如果脚本找不到元素，可以使用 Playwright MCP 的 snapshot 功能：
 
 ```bash
-playwright_browser_navigate {"url": "http://47.236.247.55:5601"}
+playwright_browser_navigate {"url": "http://your-kibana-url:5601"}
 playwright_browser_snapshot
 ```
 
@@ -220,10 +220,10 @@ playwright_browser_snapshot
 
 | 变量 | 必需 | 默认值 | 说明 |
 |------|------|--------|------|
-| `KIBANA_URL` | 否 | `http://47.236.247.55:5601` | Kibana URL |
-| `USERNAME` | 否 | `dongdongplanet@...` | 阿里云用户名 |
-| `PASSWORD` | 否 | `Summer11` | 阿里云密码 |
-| `MOBILE` | 否 | `18972952966` | 接收验证码的手机号 |
+| `KIBANA_URL` | 是 | - | Kibana URL |
+| `USERNAME` | 是 | - | 阿里云用户名 |
+| `PASSWORD` | 是 | - | 阿里云密码 |
+| `MOBILE` | 是 | - | 接收验证码的手机号 |
 | `HEADLESS` | 否 | `true` | 是否使用无头模式 |
 
 ### 命令行参数
@@ -373,7 +373,7 @@ npx playwright install chromium
 
 ```bash
 # 增加超时时间
-MOBILE=18972952966 node -e "
+MOBILE=your-mobile-number node -e "
 const CONFIG = { SMS_MAX_WAIT: 300000 };  // 5 分钟
 require('./oauth_validation_playwright.js');
 "

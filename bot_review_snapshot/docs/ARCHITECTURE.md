@@ -415,7 +415,7 @@ Claude: [加载自定义配置]
 
 # 环境变量指定
 export OAUTH_PROVIDER=aliyun
-export OAUTH_PHONE=18972952966
+export OAUTH_PHONE=your-mobile-number
 用户: "验证 OAuth"
 Claude: [使用环境变量]
 ```

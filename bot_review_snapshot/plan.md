@@ -9,7 +9,7 @@
 ```
 ┌──────────────────┐      ┌──────────────────┐      ┌─────────────────┐
 │  Claude Code     │      │  Aliyun OAuth    │      │  用户手机       │
-│  + Playwright MCP│─────▶│  登录流程        │─────▶│  18972952966   │
+│  + Playwright MCP│─────▶│  登录流程        │─────▶│  your-mobile-number   │
 │                  │      │                  │      │                 │
 └────────┬─────────┘      └──────────────────┘      └────────┬────────┘
          │                                                   │
@@ -57,10 +57,10 @@
    └── 打开阿里云登录页面
 
 4. 填写用户名
-   └── 自动输入: dongdongplanet@1437310945246567.onaliyun.com
+   └── 自动输入: your-aliyun-username
 
 5. 填写密码
-   └── 自动输入: Summer11
+   └── 自动输入: your-password
 
 6. 点击"获取验证码"
    └── 自动触发 SMS 发送到你的手机
@@ -136,12 +136,12 @@
 
 ```bash
 # Kibana 配置
-KIBANA_URL=http://47.236.247.55:5601
-USERNAME=dongdongplanet@1437310945246567.onaliyun.com
-PASSWORD=Summer11
+KIBANA_URL=http://your-kibana-url:5601
+USERNAME=your-aliyun-username
+PASSWORD=your-password
 
 # 手机号（用于 SMS 验证）
-MOBILE=18972952966
+MOBILE=your-mobile-number
 
 # 浏览器配置
 HEADLESS=true  # true=无头模式, false=可见窗口（调试用）
@@ -163,14 +163,14 @@ Claude Code 内置了 Playwright MCP 工具，可以直接控制浏览器。
 
 ```bash
 # 在 Claude Code 中执行
- playwright_browser_navigate  {"url": "http://47.236.247.55:5601"}
+ playwright_browser_navigate  {"url": "http://your-kibana-url:5601"}
 ```
 
 **步骤 2: 导航到 OAuth 授权页面**
 
 ```bash
 # 获取 OAuth URL
- playwright_browser_navigate  {"url": "http://47.236.247.55:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
+ playwright_browser_navigate  {"url": "http://your-kibana-url:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
 ```
 
 **步骤 3: 页面快照**
@@ -185,7 +185,7 @@ Claude Code 内置了 Playwright MCP 工具，可以直接控制浏览器。
 
 ```bash
 # 填写用户名
- playwright_browser_type  {"element": "username input", "ref": "input[name=username]", "text": "dongdongplanet@1437310945246567.onaliyun.com"}
+ playwright_browser_type  {"element": "username input", "ref": "input[name=username]", "text": "your-aliyun-username"}
 
 # 点击下一步
  playwright_browser_click  {"element": "Next button", "ref": "button[type=submit]"}
@@ -195,7 +195,7 @@ Claude Code 内置了 Playwright MCP 工具，可以直接控制浏览器。
 
 Claude 会暂停并询问你：
 ```
-SMS 验证码已发送到 18972952966，请输入 6 位验证码：
+SMS 验证码已发送到 your-mobile-number，请输入 6 位验证码：
 ```
 
 你查看手机后回复：
@@ -231,10 +231,10 @@ const { chromium } = require('playwright');
 const readline = require('readline');
 
 const CONFIG = {
-  KIBANA_URL: process.env.KIBANA_URL || 'http://47.236.247.55:5601',
-  USERNAME: process.env.USERNAME || 'dongdongplanet@1437310945246567.onaliyun.com',
-  PASSWORD: process.env.PASSWORD || 'Summer11',
-  MOBILE: process.env.MOBILE || '18972952966',
+  KIBANA_URL: process.env.KIBANA_URL,
+  USERNAME: process.env.USERNAME,
+  PASSWORD: process.env.PASSWORD,
+  MOBILE: process.env.MOBILE,
   HEADLESS: process.env.HEADLESS !== 'false',
 };
 
@@ -383,7 +383,7 @@ runValidation()
 
 ```bash
 cd /home/denny/projects/oauth-for-playwright
-MOBILE=18972952966 node oauth_validation_playwright.js
+MOBILE=your-mobile-number node oauth_validation_playwright.js
 ```
 
 当脚本提示输入验证码时，Claude 会自动询问你，你查看手机后回复即可。
@@ -416,7 +416,7 @@ MOBILE=18972952966 node oauth_validation_playwright.js
 ═══════════════════════════════════════════════════════════════
 📱 SMS 验证码验证
 ═══════════════════════════════════════════════════════════════
-验证码已发送到: 18972952966
+验证码已发送到: your-mobile-number
 请查看您的手机短信...
 
 请输入 6 位验证码:

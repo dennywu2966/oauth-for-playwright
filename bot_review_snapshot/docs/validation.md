@@ -3,7 +3,7 @@
 **测试日期**: 2026-02-14  
 **测试人员**: Claude Code + Playwright MCP  
 **测试环境**: Ubuntu 无头服务器  
-**目标系统**: Kibana (http://47.236.247.55:5601)
+**目标系统**: Kibana (http://your-kibana-url:5601)
 
 ---
 
@@ -34,10 +34,10 @@
 ### 配置信息
 
 ```yaml
-Kibana URL: http://47.236.247.55:5601
-用户名: dongdongplanet@1437310945246567.onaliyun.com
-密码: Summer11 (隐藏)
-手机号: 18972952966 (显示为 156****9136)
+Kibana URL: http://your-kibana-url:5601
+用户名: your-aliyun-username
+密码: your-password (隐藏)
+手机号: your-mobile-number (显示为 138****0000)
 ```
 
 ### 依赖版本
@@ -69,7 +69,7 @@ Chromium: Latest (via npx playwright install)
 
 **操作**:
 ```bash
-playwright_browser_navigate {"url": "http://47.236.247.55:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
+playwright_browser_navigate {"url": "http://your-kibana-url:5601/api/security/aliyun/oauth/authorize?redirect_to=/"}
 ```
 
 **结果**:
@@ -106,7 +106,7 @@ playwright_browser_navigate {"url": "http://47.236.247.55:5601/api/security/aliy
 
 **操作**:
 ```bash
-playwright_browser_type {"ref": "e55", "text": "dongdongplanet@1437310945246567.onaliyun.com"}
+playwright_browser_type {"ref": "e55", "text": "your-aliyun-username"}
 ```
 
 **结果**:
@@ -125,7 +125,7 @@ playwright_browser_type {"ref": "e55", "text": "dongdongplanet@1437310945246567.
 
 **操作**:
 ```bash
-playwright_browser_type {"ref": "e114", "text": "Summer11"}
+playwright_browser_type {"ref": "e114", "text": "your-password"}
 playwright_browser_click {"ref": "e120", "element": "Log On button"}
 ```
 
@@ -168,7 +168,7 @@ playwright_browser_click {"ref": "e140", "element": "Phone Number tab"}
 
 **结果**:
 - 成功切换到 Phone Number 标签页
-- 显示手机号: 156****9136
+- 显示手机号: 138****0000
 - 显示验证码输入框
 - 显示"获取验证码"按钮
 
@@ -207,7 +207,7 @@ playwright_browser_click {"ref": "e190", "element": "Obtain Verification Code bu
 ═══════════════════════════════════════════════════════════════
 📱 SMS 验证码验证
 ═══════════════════════════════════════════════════════════════
-验证码已发送到: 18972952966 (显示为 156****9136)
+验证码已发送到: your-mobile-number (显示为 138****0000)
 
 请查看您的手机短信，然后输入 6 位验证码。
 
@@ -273,7 +273,7 @@ playwright_browser_click {"ref": "e193", "element": "Submit button"}
 **授权页面信息**:
 ```
 第三方应用: kibana-sso
-登录身份: dongdongplanet@1437310945246567.onaliyun.com
+登录身份: your-aliyun-username
 权限范围:
   - 获取用户 OpenID
   - 获取阿里云 UID
@@ -288,7 +288,7 @@ playwright_browser_click {"ref": "e44", "element": "Authorize button"}
 **结果**:
 - 成功点击授权按钮
 - 页面开始跳转
-- URL 变为: http://47.236.247.55:5601/app/home
+- URL 变为: http://your-kibana-url:5601/app/home
 
 **预期**: 授权应用访问用户身份信息  
 **实际**: ✅ 授权成功，开始重定向到 Kibana
@@ -300,7 +300,7 @@ playwright_browser_click {"ref": "e44", "element": "Authorize button"}
 **状态**: ✅ 通过
 
 **观察结果**:
-- URL 成功跳转到: http://47.236.247.55:5601/app/home
+- URL 成功跳转到: http://your-kibana-url:5601/app/home
 - 页面标题变为: "Home - Elastic"
 - 显示 "Loading Elastic" 加载状态
 
